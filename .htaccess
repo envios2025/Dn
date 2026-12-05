@@ -1,0 +1,22 @@
+# Clube Laços Solidários — .htaccess (Apache / Hostinger / cPanel)
+Options -Indexes
+
+<FilesMatch "^(\.env.*|.*\.sqlite.*|\.htaccess|_broski\.js|broski\.php|server\.js)$">
+  Require all denied
+</FilesMatch>
+
+RewriteEngine On
+
+# Bloquear acesso HTTP direto a server/
+RewriteRule ^server/ - [F,L]
+
+# Mapear endpoints /api/checkout, /api/order-status e /api/webhook para PHP
+RewriteRule ^api/checkout/?$ api/checkout.php [L,QSA]
+RewriteRule ^api/order-status/?$ api/order-status.php [L,QSA]
+RewriteRule ^api/webhook/?$ api/webhook.php [L,QSA]
+
+# URLs limpas para páginas .html existentes
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.html -f
+RewriteRule ^([^/.]+)/?$ $1.html [L]
