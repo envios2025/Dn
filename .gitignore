@@ -1,4 +1,6 @@
 server/.env
+server/.env.local
 .env
 .env.local
+.env.*.local
 node_modules/
