@@ -1,10 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
   "cleanUrls": true,
   "functions": {
     "api/*.js": {
-      "includeFiles": "server/.env"
+      "includeFiles": "server/**"
     }
   }
 }

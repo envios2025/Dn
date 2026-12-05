@@ -11,9 +11,9 @@ RewriteEngine On
 RewriteRule ^server/ - [F,L]
 
 # Mapear endpoints /api/checkout, /api/order-status e /api/webhook para PHP
-RewriteRule ^api/checkout/?$ api/checkout.php [L,QSA]
-RewriteRule ^api/order-status/?$ api/order-status.php [L,QSA]
-RewriteRule ^api/webhook/?$ api/webhook.php [L,QSA]
+RewriteRule ^api/checkout/?$ php-backend/checkout.php [L,QSA]
+RewriteRule ^api/order-status/?$ php-backend/order-status.php [L,QSA]
+RewriteRule ^api/webhook/?$ php-backend/webhook.php [L,QSA]
 
 # URLs limpas para páginas .html existentes
 RewriteCond %{REQUEST_FILENAME} !-f
